@@ -448,6 +448,7 @@ GameObject:
   - component: {fileID: 1969879185}
   - component: {fileID: 1969879184}
   - component: {fileID: 1969879188}
+  - component: {fileID: 1969879189}
   m_Layer: 0
   m_Name: BoardBase
   m_TagString: Untagged
@@ -562,6 +563,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoardGenerator
   lightMaterial: {fileID: 2100000, guid: 01598597f692cf3498f546a9bc3f3863, type: 2}
   darkMaterial: {fileID: 2100000, guid: fec09a617893a7f4e847fb947e066f42, type: 2}
+--- !u!114 &1969879189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1969879183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1184ea82fdcc6774da1c1349425b77a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PiecesSetup
+  whitePiece: {fileID: 2100000, guid: 86570c7880b82c943872ff19d666f563, type: 2}
+  blackPiece: {fileID: 2100000, guid: 3ebf6fd13c9d4f64f8af211dd744310d, type: 2}
+  piecePrefab: {fileID: 162584887650479488, guid: 24b7200ce29c0654dbd23eec580e7052, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

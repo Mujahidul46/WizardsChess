@@ -18,7 +18,7 @@ public class PiecesSetup : MonoBehaviour
     void SetupPieces()
     {
         // Put one WHITE piece on the board
-        //Instantiate(piecePrefab, new Vector3(2.5f, -0.5f, -3.5f), Quaternion.identity);
+        //Instantiate(piecePrefab, new Vector3(-3.5f, -0.5f, -3.5f), Quaternion.identity);
         //piecePrefab.GetComponent<Renderer>().material = whitePiece;
 
         // Put one BLACK piece on the board
@@ -26,18 +26,29 @@ public class PiecesSetup : MonoBehaviour
         //piecePrefab.GetComponent<Renderer>().material = blackPiece;
 
         // Put (16) black pieces on the board
-        for (int i = 0; i < 16; i++)
+        for (int row = 0; row < 2; row++)
         {
-            for (int row = 0; row < 2; i++)
+            for (int col = 0; col < 8; col++)
             {
-                for (int col = 0; col < 2; i++)
-                {
-                    float x = col - 3.5f;
-                    float z = 3.5f - row;
-                    Instantiate(piecePrefab, new Vector3(x, -0.5f, z), Quaternion.identity);
-                    piecePrefab.GetComponent<Renderer>().material = blackPiece;
-                }
+                float x = col - 3.5f;
+                float z = 3.5f - row;
+                GameObject piece = Instantiate(piecePrefab, new Vector3(x, -0.5f, z), Quaternion.identity);
+                piece.GetComponent<Renderer>().material = blackPiece;
             }
         }
+
+        // Put (16) white pieces on the board
+        for (int row = 6; row < 8; row++)
+        {
+            for (int col = 0; col < 8; col++)
+            {
+                float x = col - 3.5f;
+                float z = 3.5f - row;
+                GameObject piece = Instantiate(piecePrefab, new Vector3(x, -0.5f, z), Quaternion.identity);
+                piece.GetComponent<Renderer>().material = whitePiece;
+            }
+        }
+
+
     }
 }
