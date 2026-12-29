@@ -11,7 +11,8 @@ public class BoardGenerator : MonoBehaviour
     // Light square's material
     public Material darkMaterial;
 
-    // A prefab is a pre-ready object which you can instantiate
+    // A prefab is a pre-ready object which you can instantiate.
+    // It is a reusable template for a game object.
     //public GameObject squarePrefab;
 
     void Start()
