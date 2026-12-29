@@ -32,7 +32,7 @@ public class PiecesSetup : MonoBehaviour
             {
                 float x = col - 3.5f;
                 float z = 3.5f - row;
-                GameObject piece = Instantiate(piecePrefab, new Vector3(x, -0.5f, z), Quaternion.identity);
+                GameObject piece = Instantiate(piecePrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means it can't rotate.
                 piece.GetComponent<Renderer>().material = blackPiece;
             }
         }
@@ -48,7 +48,5 @@ public class PiecesSetup : MonoBehaviour
                 piece.GetComponent<Renderer>().material = whitePiece;
             }
         }
-
-
     }
 }
