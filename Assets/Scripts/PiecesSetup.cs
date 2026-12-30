@@ -4,6 +4,8 @@ public class PiecesSetup : MonoBehaviour
 {
     public Material whitePiece;
     public Material blackPiece;
+    public Material whiteKnightBody;
+    public Material whiteKnightWeapons;
 
     // A prefab is a pre-ready object which you can instantiate.
     // It is a reusable template for a game object.
@@ -11,7 +13,8 @@ public class PiecesSetup : MonoBehaviour
     public GameObject piecePrefab;
     public GameObject pawnPrefab;
     public GameObject rookPrefab;
-    public GameObject knightPrefab;
+    public GameObject whiteKnightPrefab;
+    public GameObject blackKnightPrefab;
     public GameObject bishopPrefab;
     public GameObject kingPrefab;
     public GameObject queenPrefab;
@@ -38,7 +41,7 @@ public class PiecesSetup : MonoBehaviour
             {
                 float x = col - 3.5f;
                 float z = 3.5f - row;
-                GameObject selectedPrefab = GetPieceType(row, col) == ChessPieceType.Knight ? knightPrefab : piecePrefab;
+                GameObject selectedPrefab = GetPieceType(row, col) == ChessPieceType.Knight ? blackKnightPrefab : piecePrefab;
                 GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
                 if (selectedPrefab == piecePrefab)
                 {
@@ -57,7 +60,7 @@ public class PiecesSetup : MonoBehaviour
             {
                 float x = col - 3.5f;
                 float z = 3.5f - row;
-                GameObject selectedPrefab = GetPieceType(row, col) == ChessPieceType.Knight ? knightPrefab : piecePrefab;
+                GameObject selectedPrefab = GetPieceType(row, col) == ChessPieceType.Knight ? whiteKnightPrefab : piecePrefab;
                 GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
                 if (selectedPrefab == piecePrefab)
                 {
