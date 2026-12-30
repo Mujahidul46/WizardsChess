@@ -10,5 +10,6 @@ public enum ChessPieceType
     Bishop,
     Knight,
     King,
-    Queen
+    Queen,
+    Invalid
 }

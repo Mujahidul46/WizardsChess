@@ -32,8 +32,12 @@ public class PiecesSetup : MonoBehaviour
             {
                 float x = col - 3.5f;
                 float z = 3.5f - row;
-                GameObject piece = Instantiate(piecePrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means it can't rotate.
+                GameObject piece = Instantiate(piecePrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
                 piece.GetComponent<Renderer>().material = blackPiece;
+
+                ChessPiece chessPiece = piece.GetComponent<ChessPiece>();
+                chessPiece.isWhite = false;
+                chessPiece.pieceType = GetPieceType(row, col);
             }
         }
 
@@ -44,9 +48,57 @@ public class PiecesSetup : MonoBehaviour
             {
                 float x = col - 3.5f;
                 float z = 3.5f - row;
-                GameObject piece = Instantiate(piecePrefab, new Vector3(x, -0.5f, z), Quaternion.identity);
+                GameObject piece = Instantiate(piecePrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
                 piece.GetComponent<Renderer>().material = whitePiece;
+                ChessPiece chessPiece = piece.GetComponent<ChessPiece>();
+                chessPiece.isWhite = true;
+                chessPiece.pieceType = GetPieceType(row, col);
             }
         }
+    }
+
+    private ChessPieceType GetPieceType(int row, int col)
+    {
+        // The 2nd and 7th rows are just pawns
+        if (row == 1 || row == 6)
+        {
+            return ChessPieceType.Pawn;
+        }
+
+        if (row == 0 || row == 7)
+        {
+            // Rook
+            if (col == 0 || col == 7)
+            {
+                return ChessPieceType.Rook;
+            }
+
+            // Knight
+            if (col == 1 || col == 6)
+            {
+                return ChessPieceType.Knight;
+            }
+
+            // Bishop
+            if (col == 2 || col == 5)
+            {
+                return ChessPieceType.Bishop;
+            }
+
+            // Queen
+            if (col == 3)
+            {
+                return ChessPieceType.Queen;
+            }
+
+            // King
+            if (col == 4)
+            {
+                return ChessPieceType.King;
+            }
+        }
+
+        // Invalid col/row was given to this method
+        return ChessPieceType.Invalid;
     }
 }

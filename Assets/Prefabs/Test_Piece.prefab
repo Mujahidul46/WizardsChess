@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3472269975082646605}
   - component: {fileID: 8189213899796932281}
   - component: {fileID: 49340229090276001}
+  - component: {fileID: 1852208466649942944}
   m_Layer: 0
   m_Name: Test_Piece
   m_TagString: Untagged
@@ -67,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 3ebf6fd13c9d4f64f8af211dd744310d, type: 2}
+  - {fileID: 2100000, guid: 86570c7880b82c943872ff19d666f563, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -114,3 +115,17 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+--- !u!114 &1852208466649942944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 162584887650479488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36a4b5c733faf2d4f9b2d295dc6719b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChessPiece
+  pieceType: 0
+  isWhite: 0
