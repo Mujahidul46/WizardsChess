@@ -14717,7 +14717,7 @@ GameObject:
   - component: {fileID: 114000012851641798}
   - component: {fileID: 421444676484844333}
   m_Layer: 0
-  m_Name: PAWN_TROLL
+  m_Name: WHITE_PAWN
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16432,7 +16432,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a0a1240a3fc5daa47bc10670bfa81bb2, type: 2}
+  - {fileID: 2100000, guid: e41a19dc5beec9e4085fe4153c0d57d4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -16525,7 +16525,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 302917d19bde60c458ecac4c21c6d432, type: 2}
+  - {fileID: 2100000, guid: 853da78fde3c9ed4eb80e7595f2a75ef, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -16619,7 +16619,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 37660bae70b58b84bbe46ca0e5ee5a17, type: 2}
+  - {fileID: 2100000, guid: 181d2c95601ea884bb04bdac566df0b3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

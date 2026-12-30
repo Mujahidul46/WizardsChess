@@ -626,10 +626,12 @@ MonoBehaviour:
   blackPiece: {fileID: 2100000, guid: 3ebf6fd13c9d4f64f8af211dd744310d, type: 2}
   piecePrefab: {fileID: 162584887650479488, guid: 24b7200ce29c0654dbd23eec580e7052, type: 3}
   pawnPrefab: {fileID: 196320, guid: 96fbdae576d296c46a5a7198cf78f24a, type: 3}
-  rookPrefab: {fileID: 0}
+  whiteRookPrefab: {fileID: 5063512661893944584, guid: 7da64c11d2271234381af8994165f29e, type: 3}
+  blackRookPrefab: {fileID: 7652976427810117555, guid: 9ad365ced9a732c45ab080f29df8cbc7, type: 3}
   whiteKnightPrefab: {fileID: 1949430161825482, guid: 30bd12e3fa70195479a4b86931ee03a6, type: 3}
   blackKnightPrefab: {fileID: 1949430161825482, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
-  bishopPrefab: {fileID: 0}
+  whiteBishopPrefab: {fileID: 896569166721735399, guid: fa4f7cfa07dbd7f42ba4bf9ebb5393ec, type: 3}
+  blackBishopPrefab: {fileID: 896569166721735399, guid: 5bdbd825ed270f34a9594248e6b891f2, type: 3}
   kingPrefab: {fileID: 0}
   queenPrefab: {fileID: 0}
 --- !u!1660057539 &9223372036854775807

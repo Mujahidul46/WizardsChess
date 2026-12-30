@@ -9,12 +9,14 @@ public class PiecesSetup : MonoBehaviour
     // It is a reusable template for a game object.
 
     public GameObject piecePrefab;
-    public GameObject pawnPrefab;
+    public GameObject whitePawnPrefab;
+    public GameObject blackPawnPrefab;
     public GameObject whiteRookPrefab;
     public GameObject blackRookPrefab;
     public GameObject whiteKnightPrefab;
     public GameObject blackKnightPrefab;
-    public GameObject bishopPrefab;
+    public GameObject whiteBishopPrefab;
+    public GameObject blackBishopPrefab;
     public GameObject kingPrefab;
     public GameObject queenPrefab;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -131,7 +133,11 @@ public class PiecesSetup : MonoBehaviour
         }
         else if (pieceType == ChessPieceType.Pawn)
         {
-            return pawnPrefab;
+            if (isWhite)
+            {
+                return whitePawnPrefab;
+            }
+            return blackPawnPrefab;
         }
         else if (pieceType == ChessPieceType.Rook)
         {
@@ -140,6 +146,14 @@ public class PiecesSetup : MonoBehaviour
                 return whiteRookPrefab;
             }
             return blackRookPrefab;
+        }
+        else if (pieceType == ChessPieceType.Bishop)
+        {
+            if (isWhite)
+            {
+                return whiteBishopPrefab;
+            }
+            return blackBishopPrefab;
         }
         else
         {
