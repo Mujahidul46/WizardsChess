@@ -9,6 +9,12 @@ public class PiecesSetup : MonoBehaviour
     // It is a reusable template for a game object.
 
     public GameObject piecePrefab;
+    public GameObject pawnPrefab;
+    public GameObject rookPrefab;
+    public GameObject knightPrefab;
+    public GameObject bishopPrefab;
+    public GameObject kingPrefab;
+    public GameObject queenPrefab;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -32,9 +38,12 @@ public class PiecesSetup : MonoBehaviour
             {
                 float x = col - 3.5f;
                 float z = 3.5f - row;
-                GameObject piece = Instantiate(piecePrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
-                piece.GetComponent<Renderer>().material = blackPiece;
-
+                GameObject selectedPrefab = GetPieceType(row, col) == ChessPieceType.Knight ? knightPrefab : piecePrefab;
+                GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
+                if (selectedPrefab == piecePrefab)
+                {
+                    piece.GetComponent<Renderer>().material = blackPiece;
+                }
                 ChessPiece chessPiece = piece.GetComponent<ChessPiece>();
                 chessPiece.isWhite = false;
                 chessPiece.pieceType = GetPieceType(row, col);
@@ -48,8 +57,12 @@ public class PiecesSetup : MonoBehaviour
             {
                 float x = col - 3.5f;
                 float z = 3.5f - row;
-                GameObject piece = Instantiate(piecePrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
-                piece.GetComponent<Renderer>().material = whitePiece;
+                GameObject selectedPrefab = GetPieceType(row, col) == ChessPieceType.Knight ? knightPrefab : piecePrefab;
+                GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
+                if (selectedPrefab == piecePrefab)
+                {
+                    piece.GetComponent<Renderer>().material = whitePiece;
+                }
                 ChessPiece chessPiece = piece.GetComponent<ChessPiece>();
                 chessPiece.isWhite = true;
                 chessPiece.pieceType = GetPieceType(row, col);
