@@ -10,7 +10,8 @@ public class PiecesSetup : MonoBehaviour
 
     public GameObject piecePrefab;
     public GameObject pawnPrefab;
-    public GameObject rookPrefab;
+    public GameObject whiteRookPrefab;
+    public GameObject blackRookPrefab;
     public GameObject whiteKnightPrefab;
     public GameObject blackKnightPrefab;
     public GameObject bishopPrefab;
@@ -131,6 +132,14 @@ public class PiecesSetup : MonoBehaviour
         else if (pieceType == ChessPieceType.Pawn)
         {
             return pawnPrefab;
+        }
+        else if (pieceType == ChessPieceType.Rook)
+        {
+            if (isWhite)
+            {
+                return whiteRookPrefab;
+            }
+            return blackRookPrefab;
         }
         else
         {
