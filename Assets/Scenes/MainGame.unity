@@ -624,13 +624,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PiecesSetup
   whitePiece: {fileID: 2100000, guid: 86570c7880b82c943872ff19d666f563, type: 2}
   blackPiece: {fileID: 2100000, guid: 3ebf6fd13c9d4f64f8af211dd744310d, type: 2}
-  whiteKnightBody: {fileID: 2100000, guid: b5fd940d6e2ed2644b1d19d8d2aa2911, type: 2}
-  whiteKnightWeapons: {fileID: 2100000, guid: 3c4591cb012a6224180619564d4e145c, type: 2}
   piecePrefab: {fileID: 162584887650479488, guid: 24b7200ce29c0654dbd23eec580e7052, type: 3}
-  pawnPrefab: {fileID: 0}
+  pawnPrefab: {fileID: 196320, guid: 96fbdae576d296c46a5a7198cf78f24a, type: 3}
   rookPrefab: {fileID: 0}
-  whiteKnightPrefab: {fileID: 0}
-  blackKnightPrefab: {fileID: 0}
+  whiteKnightPrefab: {fileID: 1949430161825482, guid: 30bd12e3fa70195479a4b86931ee03a6, type: 3}
+  blackKnightPrefab: {fileID: 1949430161825482, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
   bishopPrefab: {fileID: 0}
   kingPrefab: {fileID: 0}
   queenPrefab: {fileID: 0}

@@ -4,8 +4,6 @@ public class PiecesSetup : MonoBehaviour
 {
     public Material whitePiece;
     public Material blackPiece;
-    public Material whiteKnightBody;
-    public Material whiteKnightWeapons;
 
     // A prefab is a pre-ready object which you can instantiate.
     // It is a reusable template for a game object.
@@ -41,15 +39,16 @@ public class PiecesSetup : MonoBehaviour
             {
                 float x = col - 3.5f;
                 float z = 3.5f - row;
-                GameObject selectedPrefab = GetPieceType(row, col) == ChessPieceType.Knight ? blackKnightPrefab : piecePrefab;
-                GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
+                ChessPieceType pieceType = GetPieceType(row, col);
+                GameObject selectedPrefab = GetPrefab(pieceType, false);
+                GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.5f, z), Quaternion.Euler(0, 180, 0)); // Quaternion.identity means the object starts with zero rotation.
                 if (selectedPrefab == piecePrefab)
                 {
                     piece.GetComponent<Renderer>().material = blackPiece;
                 }
                 ChessPiece chessPiece = piece.GetComponent<ChessPiece>();
                 chessPiece.isWhite = false;
-                chessPiece.pieceType = GetPieceType(row, col);
+                chessPiece.pieceType = pieceType;
             }
         }
 
@@ -60,7 +59,8 @@ public class PiecesSetup : MonoBehaviour
             {
                 float x = col - 3.5f;
                 float z = 3.5f - row;
-                GameObject selectedPrefab = GetPieceType(row, col) == ChessPieceType.Knight ? whiteKnightPrefab : piecePrefab;
+                ChessPieceType pieceType = GetPieceType(row, col);
+                GameObject selectedPrefab = GetPrefab(pieceType, true);
                 GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
                 if (selectedPrefab == piecePrefab)
                 {
@@ -68,7 +68,7 @@ public class PiecesSetup : MonoBehaviour
                 }
                 ChessPiece chessPiece = piece.GetComponent<ChessPiece>();
                 chessPiece.isWhite = true;
-                chessPiece.pieceType = GetPieceType(row, col);
+                chessPiece.pieceType = pieceType;
             }
         }
     }
@@ -116,5 +116,25 @@ public class PiecesSetup : MonoBehaviour
 
         // Invalid col/row was given to this method
         return ChessPieceType.Invalid;
+    }
+
+    GameObject GetPrefab(ChessPieceType pieceType, bool isWhite)
+    {
+        if (pieceType == ChessPieceType.Knight)
+        {
+            if (isWhite)
+            {
+                return whiteKnightPrefab;
+            }
+            return blackKnightPrefab;
+        }
+        else if (pieceType == ChessPieceType.Pawn)
+        {
+            return pawnPrefab;
+        }
+        else
+        {
+            return piecePrefab;
+        }
     }
 }
