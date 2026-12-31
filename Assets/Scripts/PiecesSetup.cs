@@ -42,8 +42,8 @@ public class PiecesSetup : MonoBehaviour
         {
             for (int col = 0; col < 8; col++)
             {
-                float x = (col * 2f) - 7f;
-                float z = 7f - (row * 2f);
+                float x = (col * 2.5f) - 8.75f;
+                float z = 8.75f - (row * 2.5f);
                 ChessPieceType pieceType = GetPieceType(row, col);
                 GameObject selectedPrefab = GetPrefab(pieceType, false);
                 GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.9f, z), Quaternion.Euler(0, 180, 0)); // Quaternion.identity means the object starts with zero rotation.
@@ -62,8 +62,8 @@ public class PiecesSetup : MonoBehaviour
         {
             for (int col = 0; col < 8; col++)
             {
-                float x = (col * 2f) - 7f;
-                float z = 7f - (row * 2f);
+                float x = (col * 2.5f) - 8.75f;
+                float z = 8.75f - (row * 2.5f);
                 ChessPieceType pieceType = GetPieceType(row, col);
                 GameObject selectedPrefab = GetPrefab(pieceType, true);
                 GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.9f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
