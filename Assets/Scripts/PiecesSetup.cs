@@ -1,4 +1,4 @@
-using UnityEngine;
+    using UnityEngine;
 
 public class PiecesSetup : MonoBehaviour
 {
@@ -21,9 +21,13 @@ public class PiecesSetup : MonoBehaviour
     public GameObject blackKingPrefab;
     public GameObject whiteQueenPrefab;
     public GameObject blackQueenPrefab;
+
+    private ChessBoard chessBoard;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        chessBoard = GetComponent<ChessBoard>();
         SetupPieces();
     }
 
@@ -54,6 +58,7 @@ public class PiecesSetup : MonoBehaviour
                 ChessPiece chessPiece = piece.GetComponent<ChessPiece>();
                 chessPiece.isWhite = false;
                 chessPiece.pieceType = pieceType;
+                chessBoard.AddPiece(row, col, chessPiece);
             }
         }
 
@@ -74,6 +79,7 @@ public class PiecesSetup : MonoBehaviour
                 ChessPiece chessPiece = piece.GetComponent<ChessPiece>();
                 chessPiece.isWhite = true;
                 chessPiece.pieceType = pieceType;
+                chessBoard.AddPiece(row, col, chessPiece);
             }
         }
     }
