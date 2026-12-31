@@ -28,15 +28,11 @@ public class BoardGenerator : MonoBehaviour
         for (int row = 0; row < 8; row++) {
             for (int col = 0; col < 8; col++)
             {
-                // testing calculation
-                // row 2, col 2. x = 2.5 z = -2.5 
-                // row 3, col 4. x = 0.5, z = -1.5
-                // verified
-                float x = 3.5f - col;
-                float z = row - 3.5f; //as row increases, z decreases by 1. 3.5, -2.5. row 2 --> -2.5
+                float x = 7f - (col * 2f); // Doubled board scale so doubled everything. need to do col*2 because spacing between squares has doubled.
+                float z = (row * 2f) - 7f;
                 GameObject square = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 square.transform.position = new Vector3(x, -0.9f, z);
-                square.transform.localScale = new Vector3(1f, 0.1f, 1f);
+                square.transform.localScale = new Vector3(2f, 0.1f, 2f);
                 // To determine if a square should be light or dark, we add the row and column.
                 // If total is even --> Light square
                 // If total is odd --> Dark square

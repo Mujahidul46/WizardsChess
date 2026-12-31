@@ -591,7 +591,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -1, z: 0}
-  m_LocalScale: {x: 8.4, y: 0.2, z: 8.4}
+  m_LocalScale: {x: 16.8, y: 0.1, z: 16.8}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -633,7 +633,8 @@ MonoBehaviour:
   blackKnightPrefab: {fileID: 1949430161825482, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
   whiteBishopPrefab: {fileID: 896569166721735399, guid: fa4f7cfa07dbd7f42ba4bf9ebb5393ec, type: 3}
   blackBishopPrefab: {fileID: 896569166721735399, guid: 5bdbd825ed270f34a9594248e6b891f2, type: 3}
-  kingPrefab: {fileID: 0}
+  whiteKingPrefab: {fileID: 1721587517403622, guid: d91607e532f006449b6feff94eb215b6, type: 3}
+  blackKingPrefab: {fileID: 1721587517403622, guid: c6295e3ac14276d44a00c6e1c7860934, type: 3}
   whiteQueenPrefab: {fileID: 2369049315509284897, guid: af8d0a12de7b28b41b708ac01461d7f8, type: 3}
   blackQueenPrefab: {fileID: 8074923285763330653, guid: 29d3919d821d4c843872c82d7bc51171, type: 3}
 --- !u!1660057539 &9223372036854775807
