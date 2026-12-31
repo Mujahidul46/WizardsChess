@@ -46,7 +46,7 @@ public class PiecesSetup : MonoBehaviour
                 float z = 7f - (row * 2f);
                 ChessPieceType pieceType = GetPieceType(row, col);
                 GameObject selectedPrefab = GetPrefab(pieceType, false);
-                GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.5f, z), Quaternion.Euler(0, 180, 0)); // Quaternion.identity means the object starts with zero rotation.
+                GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.9f, z), Quaternion.Euler(0, 180, 0)); // Quaternion.identity means the object starts with zero rotation.
                 if (selectedPrefab == piecePrefab)
                 {
                     piece.GetComponent<Renderer>().material = blackPiece;
@@ -66,7 +66,7 @@ public class PiecesSetup : MonoBehaviour
                 float z = 7f - (row * 2f);
                 ChessPieceType pieceType = GetPieceType(row, col);
                 GameObject selectedPrefab = GetPrefab(pieceType, true);
-                GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.5f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
+                GameObject piece = Instantiate(selectedPrefab, new Vector3(x, -0.9f, z), Quaternion.identity); // Quaternion.identity means the object starts with zero rotation.
                 if (selectedPrefab == piecePrefab)
                 {
                     piece.GetComponent<Renderer>().material = whitePiece;
