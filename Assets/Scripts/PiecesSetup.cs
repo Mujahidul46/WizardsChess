@@ -18,7 +18,8 @@ public class PiecesSetup : MonoBehaviour
     public GameObject whiteBishopPrefab;
     public GameObject blackBishopPrefab;
     public GameObject kingPrefab;
-    public GameObject queenPrefab;
+    public GameObject whiteQueenPrefab;
+    public GameObject blackQueenPrefab;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -154,6 +155,14 @@ public class PiecesSetup : MonoBehaviour
                 return whiteBishopPrefab;
             }
             return blackBishopPrefab;
+        }
+        else if (pieceType == ChessPieceType.Queen)
+        {
+            if (isWhite)
+            {
+                return whiteQueenPrefab;
+            }
+            return blackQueenPrefab;
         }
         else
         {
