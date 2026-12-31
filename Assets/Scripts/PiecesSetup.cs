@@ -1,4 +1,4 @@
-    using UnityEngine;
+using UnityEngine;
 
 public class PiecesSetup : MonoBehaviour
 {
@@ -46,7 +46,7 @@ public class PiecesSetup : MonoBehaviour
         {
             for (int col = 0; col < 8; col++)
             {
-                float x = (col * 2.5f) - 8.75f;
+                float x = (col * 2.5f) - 8.75f; // could make these constants
                 float z = 8.75f - (row * 2.5f);
                 ChessPieceType pieceType = GetPieceType(row, col);
                 GameObject selectedPrefab = GetPrefab(pieceType, false);
@@ -82,6 +82,13 @@ public class PiecesSetup : MonoBehaviour
                 chessBoard.AddPiece(row, col, chessPiece);
             }
         }
+
+        //ChessPiece blackBishop = chessBoard.GetPiece(0, 2);
+        //Debug.Log($"TESTING get piece method - Should be black bishop. Result: {blackBishop.pieceType}, {(blackBishop.isWhite ? "White" : "Black")}");
+        //chessBoard.RemovePiece(0, 2);
+        //ChessPiece nullPiece = chessBoard.GetPiece(0, 2);
+        //Debug.Log($"TESTING remove piece method - Should be null. Result: {nullPiece?.pieceType}");
+
     }
 
     private ChessPieceType GetPieceType(int row, int col)
