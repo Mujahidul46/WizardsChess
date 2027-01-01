@@ -23,5 +23,14 @@ public class ChessBoard : MonoBehaviour
     public void RemovePiece(int row, int col)
     {
         board[row, col] = null;
-    }   
+    }
+    
+    public void MovePiece(int startRow, int startCol, int endRow, int endCol)
+    {
+        ChessPiece pieceToMove = GetPiece(startRow, startCol);
+        Debug.Log($"{(pieceToMove.isWhite ? "White" : "Black")} {pieceToMove.pieceType}'s STARTING row: {startRow}, STARTING col {startCol}");
+        RemovePiece(startRow, startCol);
+        AddPiece(endRow, endCol, pieceToMove);
+        Debug.Log($"{(pieceToMove.isWhite ? "White" : "Black")} {pieceToMove.pieceType}'s ENDING row: {endRow}, ENDING col {endCol}");
+    }
 }

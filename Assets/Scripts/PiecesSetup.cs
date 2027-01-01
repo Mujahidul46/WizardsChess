@@ -83,11 +83,14 @@ public class PiecesSetup : MonoBehaviour
             }
         }
 
+        //TESTING
+        //chessBoard.MovePiece(1, 0, 3, 0); // black pawn moving from a7 to a5
         //ChessPiece blackBishop = chessBoard.GetPiece(0, 2);
         //Debug.Log($"TESTING get piece method - Should be black bishop. Result: {blackBishop.pieceType}, {(blackBishop.isWhite ? "White" : "Black")}");
         //chessBoard.RemovePiece(0, 2);
         //ChessPiece nullPiece = chessBoard.GetPiece(0, 2);
         //Debug.Log($"TESTING remove piece method - Should be null. Result: {nullPiece?.pieceType}");
+        //END TESTING
 
     }
 
