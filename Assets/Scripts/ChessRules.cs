@@ -59,24 +59,23 @@ public class ChessRules : MonoBehaviour
         {
             return moves;
         }
+        int pieceRow = currentPosition.Value.x;
+        int pieceCol = currentPosition.Value.y;
         bool isWhitePawn = piece.isWhite;
+        int direction = isWhitePawn ? -1 : 1;
+        int startingRow = isWhitePawn ? 6 : 1;
 
-        // white pawns go up the board, row number decreases
-        // black pawns go down the board, row number increases
-        if (isWhitePawn)
+        if (!IsSquareOccupied(pieceRow + direction, pieceCol))
         {
-            // it can move current position -1 row
-            if (!IsSquareOccupied(currentPosition.Value.x - 1, currentPosition.Value.y))
-            {
-                moves.Add(new Vector2Int(currentPosition.Value.x - 1, currentPosition.Value.y));
-            }
+            moves.Add(new Vector2Int(pieceRow + direction, pieceCol));
         }
-        else
+
+        if (pieceRow == startingRow && piece.hasMoved == false)
         {
-            // it can move current position +1 row
-            if (!IsSquareOccupied(currentPosition.Value.x + 1, currentPosition.Value.y))
+            // if pawn has nothing in front and 2 squares in front
+            if (!IsSquareOccupied(pieceRow + direction, pieceCol) && !IsSquareOccupied(pieceRow + (direction * 2), pieceCol))
             {
-                moves.Add(new Vector2Int(currentPosition.Value.x + 1, currentPosition.Value.y));
+                moves.Add(new Vector2Int(pieceRow + (direction * 2), pieceCol));
             }
         }
 
