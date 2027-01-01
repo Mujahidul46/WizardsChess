@@ -78,6 +78,7 @@ public class ChessRules : MonoBehaviour
                 moves.Add(new Vector2Int(pieceRow + (direction * 2), pieceCol));
             }
         }
+        // Add diagonal 
 
         return moves;
     }
