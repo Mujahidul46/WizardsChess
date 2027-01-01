@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using UnityEngine;
 
 public class PiecesSetup : MonoBehaviour
@@ -88,8 +89,10 @@ public class PiecesSetup : MonoBehaviour
         //TESTING
         //chessBoard.MovePiece(1, 0, 3, 0); // black pawn moving from a7 to a5
         ChessPiece blackBishop = chessBoard.GetPiece(0, 2);
-        Vector2Int? coords = chessRules.FindPiecePosition(blackBishop);
-        Debug.Log($"TESTING FindPiecePosition method - EXPECTED: (row 0, col 2). Result: {(blackBishop.isWhite ? "White" : "Black")} {blackBishop.pieceType}, coords {coords}");
+        UnityEngine.Debug.Log($"Testing IsSquareOccupied method: EXPECTED: true {chessRules.IsSquareOccupied(0, 2)}");
+        UnityEngine.Debug.Log($"Testing IsSquareOccupied method: EXPECTED: false {chessRules.IsSquareOccupied(3, 2)}");
+        //Vector2Int? coords = chessRules.FindPiecePosition(blackBishop);
+        //Debug.Log($"TESTING FindPiecePosition method - EXPECTED: (row 0, col 2). Result: {(blackBishop.isWhite ? "White" : "Black")} {blackBishop.pieceType}, coords {coords}");
         //Debug.Log($"TESTING get piece method - Should be black bishop. Result: {blackBishop.pieceType}, {(blackBishop.isWhite ? "White" : "Black")}");
         //chessBoard.RemovePiece(0, 2);
         //ChessPiece nullPiece = chessBoard.GetPiece(0, 2);
@@ -143,7 +146,7 @@ public class PiecesSetup : MonoBehaviour
         return ChessPieceType.Invalid;
     }
 
-    GameObject GetPrefab(ChessPieceType pieceType, bool isWhite)
+    private GameObject GetPrefab(ChessPieceType pieceType, bool isWhite)
     {
         if (pieceType == ChessPieceType.Knight)
         {
