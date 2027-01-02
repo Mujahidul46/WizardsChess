@@ -146,7 +146,7 @@ public class PiecesSetup : MonoBehaviour
         return ChessPieceType.Invalid;
     }
 
-    private GameObject GetPrefab(ChessPieceType pieceType, bool isWhite)
+    public GameObject GetPrefab(ChessPieceType pieceType, bool isWhite)
     {
         if (pieceType == ChessPieceType.Knight)
         {

@@ -67,7 +67,7 @@ public class ChessRules : MonoBehaviour
         int startingRow = isWhitePawn ? 6 : 1;
 
         // Board boundary check: If pawn on row 0 (white) or row 7 (black), no legal moves. Should be promoted.
-        if (pieceRow == 0 || pieceRow == 7)
+        if ((pieceRow == 0 && isWhitePawn) || (pieceRow == 7 && !isWhitePawn))
         {
             return legalMoves;
         }
@@ -111,11 +111,43 @@ public class ChessRules : MonoBehaviour
             if (isWhitePawn != isPieceDiagonallyInFrontWhite)
             {
                 legalMoves.Add(new Vector2Int(pieceRow + direction, pieceCol - 1));
-
             }
         }
 
 
         return legalMoves;
+    }
+
+    public bool IsPromotionMove(ChessPiece piece, int destinationRow)
+    {
+        if (piece == null)
+        {
+            return false;
+        }
+
+        if (piece.pieceType != ChessPieceType.Pawn)
+        {
+            return false;
+        }
+
+        if (piece.isWhite && destinationRow == 0)
+        {
+            return true;
+        }
+
+        if (!piece.isWhite && destinationRow == 7)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    public bool IsValidPromotionChoice(ChessPieceType pieceType)
+    {
+        return pieceType == ChessPieceType.Queen ||
+            pieceType == ChessPieceType.Knight ||
+            pieceType == ChessPieceType.Bishop ||
+            pieceType == ChessPieceType.Rook;
     }
 }

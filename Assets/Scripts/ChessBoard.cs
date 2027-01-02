@@ -1,12 +1,14 @@
 using UnityEngine;
-
 public class ChessBoard : MonoBehaviour
 {
     ChessPiece[,] board = new ChessPiece[8, 8];
+    private ChessRules chessRules;
+    private PiecesSetup piecesSetup;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        
+        chessRules = GetComponent<ChessRules>();
+        piecesSetup = GetComponent<PiecesSetup>();
     }
 
     public void AddPiece(int row, int col, ChessPiece piece)
@@ -24,13 +26,36 @@ public class ChessBoard : MonoBehaviour
     {
         board[row, col] = null;
     }
+
+    public void PromotePawn(ChessPiece pieceToPromote, int destinationRow, int destinationCol, ChessPieceType pieceToPromoteTo)
+    {
+        if (chessRules.IsValidPromotionChoice(pieceToPromoteTo))
+        {
+            // create the new piece
+            GameObject newPiecePrefab = piecesSetup.GetPrefab(pieceToPromoteTo, pieceToPromote.isWhite);
+            GameObject newPiece = Instantiate(newPiecePrefab, new Vector3((destinationCol * 2.5f) - 8.75f, -0.9f, 8.75f - (destinationRow * 2.5f)), pieceToPromote.isWhite ? Quaternion.identity : Quaternion.Euler(0, 180, 0));
+            ChessPiece newChessPiece = newPiece.GetComponent<ChessPiece>();
+            newChessPiece.isWhite = pieceToPromote.isWhite;
+            newChessPiece.pieceType = pieceToPromoteTo;
+            AddPiece(destinationRow, destinationCol, newChessPiece);
+            //destroy the pawn gameobject
+            Destroy(pieceToPromote.gameObject);
+        }
+    }
     
     public void MovePiece(int startRow, int startCol, int endRow, int endCol)
     {
         ChessPiece pieceToMove = GetPiece(startRow, startCol);
-        Debug.Log($"{(pieceToMove.isWhite ? "White" : "Black")} {pieceToMove.pieceType}'s STARTING row: {startRow}, STARTING col {startCol}");
+        // TESTING MovePiece method - Debug.Log($"{(pieceToMove.isWhite ? "White" : "Black")} {pieceToMove.pieceType}'s STARTING row: {startRow}, STARTING col {startCol}");
         RemovePiece(startRow, startCol);
-        AddPiece(endRow, endCol, pieceToMove);
-        Debug.Log($"{(pieceToMove.isWhite ? "White" : "Black")} {pieceToMove.pieceType}'s ENDING row: {endRow}, ENDING col {endCol}");
+        if (chessRules.IsPromotionMove(pieceToMove, endRow)) {
+            PromotePawn(pieceToMove, endRow, endCol, ChessPieceType.Queen); // hard code promotion to queen for now
+        }
+        else
+        {
+            AddPiece(endRow, endCol, pieceToMove);
+        }
+        
+        // TESTING MovePiece method - Debug.Log($"{(pieceToMove.isWhite ? "White" : "Black")} {pieceToMove.pieceType}'s ENDING row: {endRow}, ENDING col {endCol}");
     }
 }
