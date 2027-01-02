@@ -46,10 +46,41 @@ public class ChessBoard : MonoBehaviour
             Destroy(pieceToPromote.gameObject);
         }
     }
+
+    public void EnPassantCapture()
+    {
+        if (!lastMovedPawnEndPos.HasValue)
+        {
+            return;
+        }
+        ChessPiece pieceToRemove = GetPiece(lastMovedPawnEndPos.Value.x, lastMovedPawnEndPos.Value.y);
+        if (pieceToRemove != null)
+        {
+            RemovePiece(lastMovedPawnEndPos.Value.x, lastMovedPawnEndPos.Value.y);
+            Destroy(pieceToRemove.gameObject);
+        }
+    }
     
     public void MovePiece(int startRow, int startCol, int endRow, int endCol)
     {
         ChessPiece pieceToMove = GetPiece(startRow, startCol);
+
+        // En passant detection
+        if (pieceToMove.pieceType == ChessPieceType.Pawn &&
+            Mathf.Abs(startRow - endRow) == 1 &&
+            Mathf.Abs(startCol - endCol) == 1 &&
+            !chessRules.IsSquareOccupied(endRow, endCol) &&
+            lastMovedPawnTwoSquares != null &&
+            lastMovedPawnEndPos.HasValue &&
+            lastMovedPawnStartPos.HasValue &&
+            pieceToMove.isWhite != lastMovedPawnTwoSquares.isWhite &&
+            startRow == lastMovedPawnEndPos.Value.x &&
+            Mathf.Abs(startCol - lastMovedPawnEndPos.Value.y) == 1
+        )
+        {
+            EnPassantCapture();
+        }
+
         // TESTING MovePiece method - Debug.Log($"{(pieceToMove.isWhite ? "White" : "Black")} {pieceToMove.pieceType}'s STARTING row: {startRow}, STARTING col {startCol}");
         RemovePiece(startRow, startCol);
         if (chessRules.IsPromotionMove(pieceToMove, endRow)) {
