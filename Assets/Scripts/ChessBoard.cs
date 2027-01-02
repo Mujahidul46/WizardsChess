@@ -60,6 +60,19 @@ public class ChessBoard : MonoBehaviour
             Destroy(pieceToRemove.gameObject);
         }
     }
+
+    public void CapturePiece(int endRow, int endCol)
+    {
+        if (chessRules.IsSquareOccupied(endRow, endCol))
+        {
+            ChessPiece pieceToRemove = GetPiece(endRow, endCol);
+            if (pieceToRemove != null)
+            {
+                RemovePiece(endRow, endCol);
+                Destroy(pieceToRemove.gameObject);
+            }
+        }
+    }
     
     public void MovePiece(int startRow, int startCol, int endRow, int endCol)
     {
@@ -83,12 +96,17 @@ public class ChessBoard : MonoBehaviour
 
         // TESTING MovePiece method - Debug.Log($"{(pieceToMove.isWhite ? "White" : "Black")} {pieceToMove.pieceType}'s STARTING row: {startRow}, STARTING col {startCol}");
         RemovePiece(startRow, startCol);
+        CapturePiece(endRow, endCol);
         if (chessRules.IsPromotionMove(pieceToMove, endRow)) {
             PromotePawn(pieceToMove, endRow, endCol, ChessPieceType.Queen); // hard code promotion to queen for now
         }
         else
         {
             AddPiece(endRow, endCol, pieceToMove);
+            pieceToMove.gameObject.transform.position = new Vector3(
+                (endCol * 2.5f) - 8.75f, 
+                -0.9f,
+                8.75f - (endRow * 2.5f));
         }
 
         // En Passant START
