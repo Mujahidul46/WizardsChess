@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 // This class will be responsible for deciding which moves are legal.
 public class ChessRules : MonoBehaviour
@@ -114,6 +115,43 @@ public class ChessRules : MonoBehaviour
             }
         }
 
+        // En passant - START
+        // if a pawn moves 2 squares directly next to opposition pawn, then for that turn and that turn ONLY, the opposing pawn can capture it diagonally
+        ChessPiece pawnThatMovedTwoSquares = chessBoard.GetLastMovedPawnTwoSquares();
+        Vector2Int? lastMovedPawnStartPos = chessBoard.LastMovedPawnStartPos();
+        Vector2Int? lastMovedPawnEndPos = chessBoard.LastMovedPawnEndPos();
+        if (pawnThatMovedTwoSquares != null &&
+            lastMovedPawnStartPos.HasValue &&
+            lastMovedPawnEndPos.HasValue
+            )
+        {
+            if (lastMovedPawnEndPos.Value.y != 7) // board edge, no need to check adjactent square outside board
+            {
+                if ((chessBoard.GetPiece(lastMovedPawnEndPos.Value.x, lastMovedPawnEndPos.Value.y + 1) == piece) && // ... adjacent square is the current pawn
+                piece.isWhite != pawnThatMovedTwoSquares.isWhite)
+                {
+                    if (!IsSquareOccupied(lastMovedPawnEndPos.Value.x + direction, lastMovedPawnEndPos.Value.y))
+                    {
+                        legalMoves.Add(new Vector2Int(lastMovedPawnEndPos.Value.x + direction, lastMovedPawnEndPos.Value.y));
+                    }
+                }
+            }
+
+            if (lastMovedPawnEndPos.Value.y != 0) // board edge, no need to check adjactent square outside board
+            {
+                if ((chessBoard.GetPiece(lastMovedPawnEndPos.Value.x, lastMovedPawnEndPos.Value.y - 1) == piece) && // ... adjacent square is the current pawn
+                piece.isWhite != pawnThatMovedTwoSquares.isWhite)
+                {
+                    if (!IsSquareOccupied(lastMovedPawnEndPos.Value.x + direction, lastMovedPawnEndPos.Value.y))
+                    {
+                        legalMoves.Add(new Vector2Int(lastMovedPawnEndPos.Value.x + direction, lastMovedPawnEndPos.Value.y));
+                    }
+                }
+            }
+            
+        }
+        // En Passant - END
+        
 
         return legalMoves;
     }

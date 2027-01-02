@@ -4,6 +4,10 @@ public class ChessBoard : MonoBehaviour
     ChessPiece[,] board = new ChessPiece[8, 8];
     private ChessRules chessRules;
     private PiecesSetup piecesSetup;
+    private ChessPiece lastMovedPawnTwoSquares;
+    private Vector2Int? lastMovedPawnStartPos;
+    private Vector2Int? lastMovedPawnEndPos;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -55,7 +59,34 @@ public class ChessBoard : MonoBehaviour
         {
             AddPiece(endRow, endCol, pieceToMove);
         }
-        
+
+        // En Passant START
+        lastMovedPawnTwoSquares = null;
+        lastMovedPawnStartPos = null;
+        lastMovedPawnEndPos = null;
+        if (pieceToMove.pieceType == ChessPieceType.Pawn && ((endRow - startRow == 2) || (startRow - endRow == 2)))
+        {
+            lastMovedPawnTwoSquares = pieceToMove;
+            lastMovedPawnStartPos = new Vector2Int(startRow, startCol);
+            lastMovedPawnEndPos = new Vector2Int(endRow, endCol);
+        }
+        // En Passant END
+
         // TESTING MovePiece method - Debug.Log($"{(pieceToMove.isWhite ? "White" : "Black")} {pieceToMove.pieceType}'s ENDING row: {endRow}, ENDING col {endCol}");
+    }
+
+    public ChessPiece GetLastMovedPawnTwoSquares()
+    {
+        return lastMovedPawnTwoSquares;
+    }
+
+    public Vector2Int? LastMovedPawnStartPos()
+    {
+        return lastMovedPawnStartPos;
+    }
+
+    public Vector2Int? LastMovedPawnEndPos()
+    {
+        return lastMovedPawnEndPos;
     }
 }
