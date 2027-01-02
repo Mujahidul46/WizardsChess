@@ -42,44 +42,80 @@ public class ChessRules : MonoBehaviour
 
     public List<Vector2Int> GetPawnMoves(ChessPiece piece)
     {
-        List<Vector2Int> moves = new List<Vector2Int>();
+        List<Vector2Int> legalMoves = new List<Vector2Int>();
 
         if (piece == null)
         {
-            return moves;
+            return legalMoves;
         }
 
         if (piece.pieceType != ChessPieceType.Pawn)
         {
-            return moves;
+            return legalMoves;
         }
 
         Vector2Int? currentPosition = FindPiecePosition(piece); // e.g. (3,4)
         if (!currentPosition.HasValue)
         {
-            return moves;
+            return legalMoves;
         }
+
         int pieceRow = currentPosition.Value.x;
         int pieceCol = currentPosition.Value.y;
         bool isWhitePawn = piece.isWhite;
         int direction = isWhitePawn ? -1 : 1;
         int startingRow = isWhitePawn ? 6 : 1;
 
+        // Board boundary check: If pawn on row 0 (white) or row 7 (black), no legal moves. Should be promoted.
+        if (pieceRow == 0 || pieceRow == 7)
+        {
+            return legalMoves;
+        }
+
+        // Move 1 square
         if (!IsSquareOccupied(pieceRow + direction, pieceCol))
         {
-            moves.Add(new Vector2Int(pieceRow + direction, pieceCol));
+            legalMoves.Add(new Vector2Int(pieceRow + direction, pieceCol));
         }
 
+        // Move 2 squares
         if (pieceRow == startingRow && piece.hasMoved == false)
         {
-            // if pawn has nothing in front and 2 squares in front
+            // if pawn has nothing in square in front and nothing in square 2 squares in front
             if (!IsSquareOccupied(pieceRow + direction, pieceCol) && !IsSquareOccupied(pieceRow + (direction * 2), pieceCol))
             {
-                moves.Add(new Vector2Int(pieceRow + (direction * 2), pieceCol));
+                legalMoves.Add(new Vector2Int(pieceRow + (direction * 2), pieceCol));
             }
         }
-        // Add diagonal 
 
-        return moves;
+        // Add diagonal
+        // if square occupied in row-1, col+1, add that coord to legal moves
+        if (pieceCol != 7 && IsSquareOccupied(pieceRow + direction, pieceCol + 1))
+        {
+            ChessPiece pieceDiagonallyInFront = chessBoard.GetPiece(pieceRow + direction, pieceCol + 1);
+            bool isPieceDiagonallyInFrontWhite = pieceDiagonallyInFront.isWhite;
+            // only add to legalMoves if the piece on that diagonal square is enemy
+            if (isWhitePawn != isPieceDiagonallyInFrontWhite)
+            {
+                legalMoves.Add(new Vector2Int(pieceRow + direction, pieceCol + 1));
+
+            }
+        }
+
+        // if square occupied in row-1, col-1, add that coord to legal moves
+        if (pieceCol != 0 && IsSquareOccupied(pieceRow + direction, pieceCol - 1))
+        {
+            ChessPiece pieceDiagonallyInFront = chessBoard.GetPiece(pieceRow + direction, pieceCol - 1);
+            bool isPieceDiagonallyInFrontWhite = pieceDiagonallyInFront.isWhite;
+            // only add to legalMoves if the piece on that diagonal square is enemy
+            if (isWhitePawn != isPieceDiagonallyInFrontWhite)
+            {
+                legalMoves.Add(new Vector2Int(pieceRow + direction, pieceCol - 1));
+
+            }
+        }
+
+
+        return legalMoves;
     }
 }
